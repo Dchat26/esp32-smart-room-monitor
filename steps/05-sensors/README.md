@@ -3,7 +3,7 @@
 온습도(04)에 조도, 움직임, 물체 감지를 더해 방 상태를 한 화면에 보여 주는 모니터.
 센서마다 **읽는 주기를 다르게** 돌리는 구조를 처음 적용했다.
 
-- **시뮬레이션:** [Wokwi에서 실행하기](WOKWI_LINK)
+- **시뮬레이션:** [Wokwi에서 실행하기](https://wokwi.com/projects/481658259645402113)
 - **언어:** C++ (Arduino framework)
 - **라이브러리:** DHT sensor library (Adafruit), Adafruit Unified Sensor, Adafruit SSD1306, Adafruit GFX Library
 
