@@ -18,6 +18,7 @@ ESP32로 실내 온습도·조도·움직임을 측정하고, 웹으로 확인·
 | 05 | 조도 · PIR · 적외선 + 상태 화면 | [Wokwi](https://wokwi.com/projects/481658259645402113) |
 | 06 | 모듈 분리 · 디바운싱 클래스 · 페이지 전환 | [Wokwi](https://wokwi.com/projects/481660846077374465) |
 | 07 | Wi-Fi · MQTT 원격 모니터링·제어 · 지수 백오프 | [Wokwi](https://wokwi.com/projects/481665977609574401) |
+| 08 | 경보 상태 머신 · 자동 조명 · 원격 설정 | [Wokwi](https://wokwi.com/projects/482091230580642817) |
 
 ## 개발 환경
 - 보드: ESP32 DevKit (ESP-WROOM-32)
