@@ -9,7 +9,7 @@
 | **온습도 경고** | 기준을 넘으면 OLED 강조와 MQTT 알림 (히스테리시스) |
 | **원격 설정** | MQTT로 조명 기준값·경고 기준값 변경 (범위 검증) |
 
-- **시뮬레이션:** [Wokwi에서 실행하기](WOKWI_LINK)
+- **시뮬레이션:** [Wokwi에서 실행하기](https://wokwi.com/projects/482091230580642817)
 - **언어:** C++ (Arduino framework)
 - **라이브러리:** PubSubClient, DHT sensor library (Adafruit), Adafruit Unified Sensor, Adafruit SSD1306, Adafruit GFX Library
 
