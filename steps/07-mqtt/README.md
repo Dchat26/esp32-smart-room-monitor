@@ -3,7 +3,7 @@
 ESP32를 Wi-Fi로 인터넷에 연결하고, **MQTT**로 센서 상태를 발행하며 브라우저(폰 포함)에서 LED와 릴레이를 원격 제어한다.
 연결 실패 시 메인 루프가 멈추는 문제를 측정하고 **지수 백오프**로 개선했다.
 
-- **시뮬레이션:** [Wokwi에서 실행하기](WOKWI_LINK)
+- **시뮬레이션:** [Wokwi에서 실행하기](https://wokwi.com/projects/481665977609574401)
 - **언어:** C++ (Arduino framework)
 - **라이브러리:** PubSubClient, DHT sensor library (Adafruit), Adafruit Unified Sensor, Adafruit SSD1306, Adafruit GFX Library
 - **브로커:** HiveMQ 공개 브로커 (`broker.hivemq.com:1883`)
