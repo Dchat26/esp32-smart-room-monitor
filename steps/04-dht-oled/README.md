@@ -2,7 +2,7 @@
 
 DHT 센서로 온도·습도를 읽고, I2C 통신으로 연결한 OLED에 온도·습도·체감온도를 표시하는 예제
 
-- **시뮬레이션:** [Wokwi에서 실행하기](WOKWI_LINK)
+- **시뮬레이션:** [Wokwi에서 실행하기](https://wokwi.com/projects/481656350103809025)
 - **언어:** C++ (Arduino framework)
 - **라이브러리:** DHT sensor library (Adafruit), Adafruit Unified Sensor, Adafruit SSD1306, Adafruit GFX Library
 
