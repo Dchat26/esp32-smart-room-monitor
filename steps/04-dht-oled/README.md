@@ -2,7 +2,7 @@
 
 DHT 센서로 온도·습도를 읽고, I2C 통신으로 연결한 OLED에 온도·습도·체감온도를 표시하는 예제
 
-- **시뮬레이션:** [Wokwi에서 실행하기](https://wokwi.com/projects/481656350103809025)
+- **시뮬레이션:** [Wokwi에서 실행하기](WOKWI_LINK)
 - **언어:** C++ (Arduino framework)
 - **라이브러리:** DHT sensor library (Adafruit), Adafruit Unified Sensor, Adafruit SSD1306, Adafruit GFX Library
 
@@ -351,8 +351,33 @@ void loop() {
 | `display.display()` 삭제 | 화면이 갱신되지 않음 | 버퍼 방식 |
 | `OLED_ADDR`를 `0x3D`로 변경 | `OLED init failed` 출력 후 멈춤 | I2C 주소 |
 
-- [ ] 실물 DHT11 모듈로 `DHT_TYPE`만 바꿔 동작 확인
-- [ ] 실물 OLED가 단색인지 두 가지 색인지 확인
+- [x] 실물 DHT11 모듈로 `DHT_TYPE`만 바꿔 동작 확인
+- [x] 실물 OLED가 단색인지 두 가지 색인지 확인
+
+### 실물 테스트
+**결과:** 실내에서 `26.2 C`, `48.0 %`, `Feels like 26.6 C` 정상 표시
+
+| 확인 항목 | 결과 |
+|---|---|
+| DHT11 | `DHT_TYPE`을 `DHT11`로 바꾸는 것만으로 정상 동작. 입김을 불면 습도 상승 확인 |
+| OLED 종류 | **두 가지 색 OLED**: 위쪽 16줄 노란색, 아래 파란색 |
+| 레이아웃 | 제목·구분선(y 0~10)이 노란 영역, 본문(y 16~)이 파란 영역에 들어가 Wokwi에서 계획한 배치가 그대로 맞음 |
+| 전원 재투입 | USB를 뺐다 꽂으면 화면 정상 표시 |
+
+**실물 배선 차이**
+- DHT11 모듈과 OLED를 브레드보드에 꽂지 않고 **F-M 점퍼선**으로 직접 연결해 M-M 선을 절약
+- OLED 핀 표기: `GND VDD SCK SDA` (VDD = VCC, SCK = SCL)
+- 키트 OLED는 **핀 헤더가 납땜되지 않은 상태**로, 점퍼 핀을 구멍에 눌러 임시 접촉 → 추후 납땜 필요
+- 접촉 불안정에 대비해 OLED 전송 속도를 낮춤
+```cpp
+Adafruit_SSD1306 display(SCREEN_W, SCREEN_H, &Wire, -1, 100000, 100000);
+//                                                  화면 전송 중 / 전송 후 I2C 속도 (기본 400kHz)
+```
+
+**문제 해결 과정** → [트러블슈팅 10번](../../docs/troubleshooting.md#10-oled-초기화-실패-메시지가-없는데-화면이-안-나옴)
+1. 화면이 안 나오는데 `OLED init failed`도 출력되지 않음
+2. **I2C 스캐너**로 확인 → `Found device at 0x3C` → 배선·주소는 정상
+3. 업로드 직후에는 안 나오고 EN(리셋) 후 표시됨 → 재업로드 시 정상
 
 ---
 
