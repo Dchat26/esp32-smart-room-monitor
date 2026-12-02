@@ -5,8 +5,7 @@ ESP32로 실내 온습도·조도·움직임·물체를 측정해 OLED에 표시
 Wokwi 시뮬레이터로 8단계에 걸쳐 설계·검증한 뒤 실물 보드로 이식했고, 그 과정에서 겪은 문제 14건을 측정과 실험으로 해결해 기록했다.
 
 <!-- 대표 사진 또는 데모 GIF -->
-![demo](docs/images/demo.gif)
-[![데모 영상](https://img.youtube.com/vi/영상ID/maxresdefault.jpg)](https://youtu.be/2pQHEQFBwgA)
+[![데모 영상](https://img.youtube.com/vi/2pQHEQFBwgA/hqdefault.jpg)](https://youtu.be/2pQHEQFBwgA)
 
 ---
 
