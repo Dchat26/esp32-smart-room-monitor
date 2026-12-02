@@ -10,7 +10,7 @@
 
 static Adafruit_SSD1306 oled(SCREEN_W, SCREEN_H, &Wire, -1);
 
-static const int COL_VALUE = 48;   // 값 시작 x (라벨 8글자 × 6px)
+static const int COL_VALUE = 54;   // 값 시작 x (라벨 8글자 × 6px)
 
 // ===== 공통 그리기 =====
 static void drawHeader(const char* title, int page) {
@@ -34,17 +34,17 @@ static void drawHeader(const char* title, int page) {
   oled.drawLine(0, 10, SCREEN_W - 1, 10, SSD1306_WHITE);
 }
 
-static void drawRow(int y, const char* label) {
+static void drawRow(int y, const char* label, int col = COL_VALUE) {
   oled.setCursor(0, y);
   oled.print(label);
-  oled.setCursor(COL_VALUE, y);
+  oled.setCursor(col, y);
 }
 
 // ===== 페이지 1: 방 상태 =====
 static void drawStatusPage() {
   drawHeader("ROOM STATUS", 0);
 
-  drawRow(14, "Temp/Hum");
+  drawRow(16, "Temp/Hum");
   if (state.dhtOk) {
     if (state.climateWarn) oled.setTextColor(SSD1306_BLACK, SSD1306_WHITE);
     oled.printf("%.1fC %.0f%%", state.temperature, state.humidity);
@@ -53,10 +53,10 @@ static void drawStatusPage() {
     oled.print("ERROR");
   }
 
-  drawRow(26, "Light");
+  drawRow(28, "Light");
   oled.printf("%3d%% %s", state.lightPct, lightLabel(state.lightPct));
 
-  drawRow(38, "Motion");
+  drawRow(40, "Motion");
   if (state.motion) {
     oled.setTextColor(SSD1306_BLACK, SSD1306_WHITE);
     oled.print(" DETECTED ");
@@ -65,7 +65,7 @@ static void drawStatusPage() {
     oled.print("none");
   }
 
-  drawRow(50, "Object");
+  drawRow(52, "Object");
   oled.printf("%s  #%d", state.obstacle ? "NEAR" : "clear", state.objectCount);
 }
 
@@ -98,23 +98,23 @@ static void drawSystemPage() {
   drawHeader("SYSTEM", 2);
 
   unsigned long sec = millis() / 1000;
-  drawRow(14, "Uptime");
+  drawRow(16, "Uptime", 42);
   oled.printf("%02lu:%02lu:%02lu", sec / 3600, (sec / 60) % 60, sec % 60);
 
-  drawRow(24, "WiFi");
+  drawRow(25, "WiFi", 42);
   if (state.wifiOk) oled.print(WiFi.localIP());
   else              oled.print("connecting");
 
-  drawRow(34, "MQTT");
+  drawRow(34, "MQTT", 42);
   oled.print(state.mqttOk ? "connected" : "--");
 
-  drawRow(44, "Output");
+  drawRow(43, "Output", 42);
   oled.printf("L:%s%s R:%s",
               state.ledOn ? "ON" : "--",
               settings.autoLight ? "(A)" : "",
               state.relayOn ? "ON" : "--");
 
-  drawRow(54, "Heap");
+  drawRow(52, "Heap", 42);
   oled.printf("%u KB", ESP.getFreeHeap() / 1024);
 }
 
@@ -141,7 +141,7 @@ static void drawArmingScreen() {
 
   oled.setTextColor(SSD1306_WHITE);
   oled.setTextSize(2);
-  oled.setCursor(28, 4);
+  oled.setCursor(28, 0);
   oled.print("ARMING");
   oled.setTextSize(3);
   oled.setCursor(left >= 10 ? 46 : 55, 26);
@@ -152,19 +152,18 @@ static void drawArmingScreen() {
 }
 
 static void drawAlarmScreen() {
-  bool invert = (millis() / 300) % 2;     // 0.3초마다 화면 반전
-  if (invert) oled.fillScreen(SSD1306_WHITE);
-  uint16_t fg = invert ? SSD1306_BLACK : SSD1306_WHITE;
+  bool invert = (millis() / 300) % 2;   // 0.3초마다 반전
+  uint16_t fg = SSD1306_WHITE;
+
+  if (invert) {
+    oled.fillRect(0, 16, SCREEN_W, SCREEN_H - 16, SSD1306_WHITE);   // 파란 구역(y 16~63)만 채움
+    fg = SSD1306_BLACK;
+  }
 
   oled.setTextColor(fg);
   oled.setTextSize(3);
-  oled.setCursor(10, 10);
-  oled.print("ALARM!");
-  oled.setTextSize(1);
-  oled.setCursor(16, 42);
-  oled.print("Motion detected");
-  oled.setCursor(10, 54);
-  oled.print("Hold button: off");
+  oled.setCursor(10, 28);   // "ALARM!" 108px 폭 → x = (128-108)/2 = 10
+  oled.print("ALARM!");     // 높이 24px → 파란 구역 가운데(약 y 40)에 오도록 y = 28
 }
 
 void screenDraw(int page) {

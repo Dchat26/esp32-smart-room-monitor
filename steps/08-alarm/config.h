@@ -11,7 +11,7 @@ constexpr int PIN_SDA = 21;
 constexpr int PIN_SCL = 22;
 
 // ===== 센서 =====
-#define DHT_TYPE DHT22                    // 실물 DHT11이면 DHT11
+#define DHT_TYPE DHT11                    // 실물 DHT11이면 DHT11
 constexpr bool LDR_BRIGHT_IS_LOW = true;  // 밝을수록 값이 작아지는 모듈
 
 // ===== 화면 =====
@@ -34,7 +34,7 @@ constexpr unsigned long PIR_DEBOUNCE_MS = 10;
 // ===== 출력 =====
 constexpr int  PIN_LED   = 16;
 constexpr int  PIN_RELAY = 23;
-constexpr bool RELAY_ACTIVE_LOW = false;   // 실물 모듈이 LOW에서 켜지면 true
+constexpr bool RELAY_ACTIVE_LOW = true;   // 실물 모듈이 LOW에서 켜지면 true
 
 // ===== MQTT =====
 constexpr const char* MQTT_HOST = "broker.hivemq.com";
@@ -47,7 +47,7 @@ constexpr unsigned long RECONNECT_INTERVAL = 5000;   // MQTT 재연결 시도 �
 // ===== 경보 =====
 constexpr int  PIN_BUZZER    = 25;
 constexpr int  PIN_ALARM_LED = 17;
-constexpr bool BUZZER_ACTIVE = false;   // Wokwi 부저 = false(tone 사용), 실물 능동 부저 = true
+constexpr bool BUZZER_ACTIVE = true;   // Wokwi 부저 = false(tone 사용), 실물 능동 부저 = true
 constexpr int  BUZZER_FREQ   = 2000;    // tone 주파수 (Hz)
 
 constexpr unsigned long ARM_DELAY_MS   = 10000;   // 경보를 켜고 나갈 시간
