@@ -12,7 +12,6 @@ Wokwi 시뮬레이터로 8단계에 걸쳐 설계·검증한 뒤 실물 보드�
 <p align="center">
   <a href="https://youtu.be/2pQHEQFBwgA">▶ 전체 데모 영상 보기 (1:19)</a>
 </p>
----
 
 ## 주요 기능
 
