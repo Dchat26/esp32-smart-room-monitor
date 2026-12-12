@@ -100,11 +100,11 @@ ESP32 개발 보드는 폭이 넓어(핀 줄 간격 약 9~10칸) 브레드보드
 |---|---|---|
 | DHT11 | `#define DHT_TYPE DHT11` | 입김을 불면 습도 상승 |
 | OLED | 핀 헤더 납땜, I2C 주소 `0x3C` | I2C 스캐너 `Found device at 0x3C` |
-| 조도 | `LDR_BRIGHT_IS_LOW = true` (밝을수록 값이 작음) | 실내 80~85%, 덮음 0~20%, 플래시 98% 이상 |
+| 조도 | `LDR_BRIGHT_IS_LOW = true` (밝을수록 값이 작음) | 실내 80\~85%, 덮음 0\~20%, 플래시 98% 이상 |
 | PIR | 유지 시간(Tx) **최소**, 감도(Sx) **최대**, 전원 후 약 1분 안정화 | 1~2m 떨어져 가로질러 걷기 |
 | 적외선 | 감도 가변저항을 "감지 LED가 계속 켜지기 직전"으로 | 흰 물체를 수 cm 앞에 대기 |
 | 릴레이 | `RELAY_ACTIVE_LOW = true` | 부품 테스트에서 신호 LOW일 때 딸깍 + LED |
-| 부저 | `BUZZER_ACTIVE = true`, 개발 중 `BUZZER_MUTE = true` | 신호 HIGH일 때 울림 |
+| 부저 | `BUZZER_ACTIVE = true` (능동 부저) | 신호 HIGH일 때 울림 |
 | Wi-Fi | `secrets.h`에 2.4GHz Wi-Fi, `WIFI_CHANNEL 0` | 시리얼 `WiFi connected, IP: 192.168.x.x` |
 
 **OLED 핀 헤더 납땜 순서**
